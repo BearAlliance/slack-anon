@@ -13,3 +13,7 @@ It replaces:
 - User profile information with generic placeholders
 
 It creates an internal map of UserIDs to preserve continuity of the anonymized messages.
+
+## Development
+
+The `test-data/` directory contains a sample Slack export.
