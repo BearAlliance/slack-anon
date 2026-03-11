@@ -14,6 +14,7 @@ type UserMapper struct {
 	Minimize bool // when true, drop fields that are redundant or non-essential for readability
 }
 
+// NewUserMapper returns a new, empty UserMapper.
 func NewUserMapper() *UserMapper {
 	return &UserMapper{
 		idMap:   make(map[string]string),
@@ -61,7 +62,9 @@ func (m *UserMapper) AnonEmail(realID string) string {
 func (m *UserMapper) counterFor(realID string) int {
 	anonID := m.idMap[realID]
 	var n int
-	fmt.Sscanf(anonID, "UANON%d", &n)
+	if _, err := fmt.Sscanf(anonID, "UANON%d", &n); err != nil {
+		return 0
+	}
 	return n
 }
 

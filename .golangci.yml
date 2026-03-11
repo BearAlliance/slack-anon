@@ -1,0 +1,22 @@
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - misspell      # catch typos in comments and strings
+    - revive        # opinionated style checks
+    - exhaustive    # ensure switch statements cover all enum values
+  settings:
+    exhaustive:
+      # a default clause counts as covering unlisted cases
+      default-signifies-exhaustive: true
+    revive:
+      rules:
+        # package comments on main and test files are noisy for a small CLI tool
+        - name: package-comments
+          disabled: true
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

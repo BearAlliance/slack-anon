@@ -14,6 +14,7 @@ go run ./cmd/slack-anon -o output test-data/      # Run against test data
 go test ./...                                     # Run all tests
 go test ./internal/anonymize -run TestFoo         # Run a single test
 go vet ./...                                      # Vet
+golangci-lint run ./...                           # Lint
 ```
 
 Usage: `slack-anon -o <output-dir> <path> [<path>...]` where paths can be files or directories.
