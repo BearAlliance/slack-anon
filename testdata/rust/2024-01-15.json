@@ -1,0 +1,118 @@
+[
+    {
+        "user": "UFAKE00003",
+        "type": "message",
+        "ts": "1705290000.000100",
+        "client_msg_id": "cccccccc-0003-0001-0001-cccccccccccc",
+        "text": "Has anyone tried the new `async-std` release? Curious how it compares to `tokio` for our use case.",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "cde345fgh678",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000003_72.png",
+            "first_name": "Carol",
+            "real_name": "Carol Invented",
+            "display_name": "carol",
+            "team": "TFAKE00001",
+            "name": "carol.invented",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705290000.000100",
+        "reply_count": 1,
+        "reply_users_count": 1,
+        "latest_reply": "1705290100.000200",
+        "reply_users": ["UFAKE00004"],
+        "replies": [
+            {
+                "user": "UFAKE00004",
+                "ts": "1705290100.000200"
+            }
+        ],
+        "is_locked": false,
+        "subscribed": false,
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk030",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Has anyone tried the new "
+                            },
+                            {
+                                "type": "text",
+                                "text": "async-std",
+                                "style": {"code": true}
+                            },
+                            {
+                                "type": "text",
+                                "text": " release? Curious how it compares to "
+                            },
+                            {
+                                "type": "text",
+                                "text": "tokio",
+                                "style": {"code": true}
+                            },
+                            {
+                                "type": "text",
+                                "text": " for our use case."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "UFAKE00004",
+        "type": "message",
+        "ts": "1705290100.000200",
+        "client_msg_id": "cccccccc-0003-0001-0002-cccccccccccc",
+        "text": "We've been on tokio for a while. Works great for us. Haven't had a reason to switch.",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "def456ghi789",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000004_72.png",
+            "first_name": "Dave",
+            "real_name": "Dave Synthetic",
+            "display_name": "dave",
+            "team": "TFAKE00001",
+            "name": "dave.synthetic",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705290000.000100",
+        "parent_user_id": "UFAKE00003",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk031",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "We've been on tokio for a while. Works great for us. Haven't had a reason to switch."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "rustacean",
+                "users": ["UFAKE00003"],
+                "count": 1
+            }
+        ]
+    }
+]

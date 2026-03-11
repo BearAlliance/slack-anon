@@ -1,0 +1,331 @@
+[
+    {
+        "user": "UFAKE00004",
+        "type": "message",
+        "ts": "1705280000.000100",
+        "client_msg_id": "bbbbbbbb-0002-0002-0001-bbbbbbbbbbbb",
+        "text": "Anyone else excited about the new season of that show? <@UFAKE00002> you mentioned it last week.",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "def456ghi789",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000004_72.png",
+            "first_name": "Dave",
+            "real_name": "Dave Synthetic",
+            "display_name": "dave",
+            "team": "TFAKE00001",
+            "name": "dave.synthetic",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705280000.000100",
+        "reply_count": 3,
+        "reply_users_count": 3,
+        "latest_reply": "1705280300.000400",
+        "reply_users": [
+            "UFAKE00002",
+            "UFAKE00003",
+            "UFAKE00005"
+        ],
+        "replies": [
+            {
+                "user": "UFAKE00002",
+                "ts": "1705280100.000200"
+            },
+            {
+                "user": "UFAKE00003",
+                "ts": "1705280200.000300"
+            },
+            {
+                "user": "UFAKE00005",
+                "ts": "1705280300.000400"
+            }
+        ],
+        "is_locked": false,
+        "subscribed": false,
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk010",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Anyone else excited about the new season of that show? "
+                            },
+                            {
+                                "type": "user",
+                                "user_id": "UFAKE00002"
+                            },
+                            {
+                                "type": "text",
+                                "text": " you mentioned it last week."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "popcorn",
+                "users": ["UFAKE00001", "UFAKE00003"],
+                "count": 2
+            }
+        ]
+    },
+    {
+        "user": "UFAKE00002",
+        "type": "message",
+        "ts": "1705280100.000200",
+        "client_msg_id": "bbbbbbbb-0002-0002-0002-bbbbbbbbbbbb",
+        "text": "Yes! I've been looking forward to it all month.",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "bcd234efg567",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000002_72.png",
+            "first_name": "Bob",
+            "real_name": "Bob Imaginary",
+            "display_name": "bob",
+            "team": "TFAKE00001",
+            "name": "bob.imaginary",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705280000.000100",
+        "parent_user_id": "UFAKE00004",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk011",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Yes! I've been looking forward to it all month."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "plus1",
+                "users": ["UFAKE00004"],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "user": "UFAKE00003",
+        "type": "message",
+        "ts": "1705280200.000300",
+        "client_msg_id": "bbbbbbbb-0002-0002-0003-bbbbbbbbbbbb",
+        "text": "Same! Premieres Friday right?",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "cde345fgh678",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000003_72.png",
+            "first_name": "Carol",
+            "real_name": "Carol Invented",
+            "display_name": "carol",
+            "team": "TFAKE00001",
+            "name": "carol.invented",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705280000.000100",
+        "parent_user_id": "UFAKE00004",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk012",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Same! Premieres Friday right?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "UFAKE00005",
+        "type": "message",
+        "ts": "1705280300.000400",
+        "client_msg_id": "bbbbbbbb-0002-0002-0004-bbbbbbbbbbbb",
+        "text": "Yep, Friday at 9pm. I've already set a reminder :calendar:",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "efg567hij890",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000005_72.png",
+            "first_name": "Eve",
+            "real_name": "Eve Fabricated",
+            "display_name": "eve",
+            "team": "TFAKE00001",
+            "name": "eve.fabricated",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705280000.000100",
+        "parent_user_id": "UFAKE00004",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk013",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Yep, Friday at 9pm. I've already set a reminder "
+                            },
+                            {
+                                "type": "emoji",
+                                "name": "calendar",
+                                "unicode": "1f4c5"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "UFAKE00001",
+        "type": "message",
+        "ts": "1705284000.000100",
+        "client_msg_id": "bbbbbbbb-0002-0003-0001-bbbbbbbbbbbb",
+        "text": "Here's a photo from our last team offsite",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "abc123def456",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000001_72.png",
+            "first_name": "Alice",
+            "real_name": "Alice Fictitious",
+            "display_name": "alice",
+            "team": "TFAKE00001",
+            "name": "alice.fictitious",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "files": [
+            {
+                "id": "FFAKE00001",
+                "created": 1705284000,
+                "timestamp": 1705284000,
+                "name": "team_offsite.jpg",
+                "title": "team_offsite.jpg",
+                "mimetype": "image/jpeg",
+                "filetype": "jpg",
+                "pretty_type": "JPEG",
+                "user": "UFAKE00001",
+                "user_team": "TFAKE00001",
+                "editable": false,
+                "size": 204800,
+                "mode": "hosted",
+                "is_external": false,
+                "external_type": "",
+                "is_public": true,
+                "public_url_shared": false,
+                "display_as_bot": false,
+                "username": "",
+                "url_private": "https://files.slack.com/files-pri/TFAKE00001-FFAKE00001/team_offsite.jpg?token=xoxe-111111111111-222222222222-333333333333-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "url_private_download": "https://files.slack.com/files-pri/TFAKE00001-FFAKE00001/download/team_offsite.jpg?token=xoxe-111111111111-222222222222-333333333333-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "media_display_type": "unknown",
+                "thumb_64": "https://files.slack.com/files-tmb/TFAKE00001-FFAKE00001-aabbccddee/team_offsite_64.jpg?t=xoxe-111111111111-222222222222-333333333333-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "thumb_360": "https://files.slack.com/files-tmb/TFAKE00001-FFAKE00001-aabbccddee/team_offsite_360.jpg?t=xoxe-111111111111-222222222222-333333333333-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "thumb_360_w": 360,
+                "thumb_360_h": 270,
+                "thumb_tiny": "AwAwACWfakebase64thumbnaildata==",
+                "permalink": "https://fictitious-corp.slack.com/files/UFAKE00001/FFAKE00001/team_offsite.jpg",
+                "permalink_public": "https://slack-files.com/TFAKE00001-FFAKE00001-fake000001",
+                "is_starred": false,
+                "has_rich_preview": false,
+                "file_access": "visible"
+            }
+        ],
+        "upload": false,
+        "display_as_bot": false,
+        "thread_ts": "1705284000.000100",
+        "reply_count": 1,
+        "reply_users_count": 1,
+        "latest_reply": "1705284100.000200",
+        "reply_users": ["UFAKE00002"],
+        "replies": [
+            {
+                "user": "UFAKE00002",
+                "ts": "1705284100.000200"
+            }
+        ],
+        "is_locked": false,
+        "subscribed": false,
+        "reactions": [
+            {
+                "name": "heart",
+                "users": ["UFAKE00002", "UFAKE00003", "UFAKE00004", "UFAKE00005"],
+                "count": 4
+            }
+        ]
+    },
+    {
+        "user": "UFAKE00002",
+        "type": "message",
+        "ts": "1705284100.000200",
+        "client_msg_id": "bbbbbbbb-0002-0003-0002-bbbbbbbbbbbb",
+        "text": "Great times! We should do another one soon.",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "bcd234efg567",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000002_72.png",
+            "first_name": "Bob",
+            "real_name": "Bob Imaginary",
+            "display_name": "bob",
+            "team": "TFAKE00001",
+            "name": "bob.imaginary",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705284000.000100",
+        "parent_user_id": "UFAKE00001",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk021",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Great times! We should do another one soon."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

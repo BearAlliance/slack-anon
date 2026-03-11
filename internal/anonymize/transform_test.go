@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-const testDataDir = "../../test-data"
+const testDataDir = "../../testdata"
 
 func TestUserMapperConsistency(t *testing.T) {
 	m := NewUserMapper()
@@ -37,7 +37,7 @@ func TestUserMapperLoadUsers(t *testing.T) {
 	}
 
 	// First user in the file should be UANON00001
-	id := m.AnonID("UJ07ZG9K4") // first user in test data
+	id := m.AnonID("UFAKE00001") // first user in test data
 	if id != "UANON00001" {
 		t.Errorf("first user should be UANON00001, got %s", id)
 	}
@@ -69,7 +69,7 @@ func TestTransformFileEndToEnd(t *testing.T) {
 	}
 
 	outDir := t.TempDir()
-	inPath := filepath.Join(testDataDir, "random/2026-03-07.json")
+	inPath := filepath.Join(testDataDir, "random/2024-01-15.json")
 	outPath := filepath.Join(outDir, "messages.json")
 	if err := TransformFile(m, inPath, outPath); err != nil {
 		t.Fatalf("TransformFile failed: %v", err)
@@ -81,15 +81,15 @@ func TestTransformFileEndToEnd(t *testing.T) {
 	}
 	output := string(data)
 
-	realNames := []string{"Nick Oliver", "Andrew Stuart", "Glen Balliet", "Josh Rotenberg",
-		"andrew.stuart2", "joshrotenberg"}
+	realNames := []string{"Alice Fictitious", "Bob Imaginary", "Carol Invented", "Dave Synthetic", "Eve Fabricated",
+		"alice.fictitious", "bob.imaginary", "carol.invented", "dave.synthetic", "eve.fabricated"}
 	for _, name := range realNames {
 		if strings.Contains(output, name) {
 			t.Errorf("output contains real name: %s", name)
 		}
 	}
 
-	realIDs := []string{"UGLMKBTJB", "U02GB42CYFJ", "U02FF2L7AAF", "U028J2NMH2Q"}
+	realIDs := []string{"UFAKE00001", "UFAKE00002", "UFAKE00003", "UFAKE00004", "UFAKE00005"}
 	for _, id := range realIDs {
 		if strings.Contains(output, id) {
 			t.Errorf("output contains real user ID: %s", id)
@@ -206,7 +206,7 @@ func TestTransformIntegrationLogs(t *testing.T) {
 
 	output := string(data)
 
-	if strings.Contains(output, "andrew.stuart2") {
+	if strings.Contains(output, "alice.fictitious") {
 		t.Error("real usernames should be anonymized")
 	}
 	if !strings.Contains(output, `"slack"`) {
@@ -222,7 +222,7 @@ func TestTransformFileURLsRedacted(t *testing.T) {
 
 	outDir := t.TempDir()
 	outPath := filepath.Join(outDir, "messages.json")
-	if err := TransformFile(m, filepath.Join(testDataDir, "random/2026-03-07.json"), outPath); err != nil {
+	if err := TransformFile(m, filepath.Join(testDataDir, "random/2024-01-15.json"), outPath); err != nil {
 		t.Fatalf("TransformFile failed: %v", err)
 	}
 
@@ -239,7 +239,7 @@ func TestTransformFileURLsRedacted(t *testing.T) {
 	if strings.Contains(output, "xoxe-") {
 		t.Error("Slack API tokens should be redacted")
 	}
-	if strings.Contains(output, "astuart.slack.com") {
+	if strings.Contains(output, "fictitious-corp.slack.com") {
 		t.Error("workspace-specific permalinks should be redacted")
 	}
 }
@@ -253,7 +253,7 @@ func TestConsistencyAcrossFiles(t *testing.T) {
 	outDir := t.TempDir()
 
 	files := []struct{ in, out string }{
-		{filepath.Join(testDataDir, "random/2026-03-07.json"), filepath.Join(outDir, "random.json")},
+		{filepath.Join(testDataDir, "random/2024-01-15.json"), filepath.Join(outDir, "random.json")},
 		{filepath.Join(testDataDir, "channels.json"), filepath.Join(outDir, "channels.json")},
 	}
 
@@ -263,7 +263,7 @@ func TestConsistencyAcrossFiles(t *testing.T) {
 		}
 	}
 
-	anonID := m.AnonID("UGLMKBTJB")
+	anonID := m.AnonID("UFAKE00001")
 
 	for _, f := range files {
 		data, _ := os.ReadFile(f.out)

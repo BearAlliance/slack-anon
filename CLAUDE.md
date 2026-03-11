@@ -42,7 +42,9 @@ internal/anonymize/
 
 ## Test Data
 
-`test-data/` contains a real Slack export structure used as input for tests and development. Do not commit modified test data.
+`testdata/` contains a fully synthetic Slack export (fictional names, fake IDs, placeholder URLs) safe to commit. Tests reference this directory.
+
+`test-data/` (gitignored) may hold a real Slack export for local development. Do not commit it.
 
 ## Commits
 

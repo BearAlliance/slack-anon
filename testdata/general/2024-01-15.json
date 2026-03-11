@@ -1,0 +1,155 @@
+[
+    {
+        "user": "UFAKE00001",
+        "type": "message",
+        "ts": "1705276800.000100",
+        "client_msg_id": "aaaaaaaa-0001-0001-0001-aaaaaaaaaaaa",
+        "text": "Good morning everyone! Don't forget the all-hands meeting at 2pm.",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "abc123def456",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000001_72.png",
+            "first_name": "Alice",
+            "real_name": "Alice Fictitious",
+            "display_name": "alice",
+            "team": "TFAKE00001",
+            "name": "alice.fictitious",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705276800.000100",
+        "reply_count": 2,
+        "reply_users_count": 2,
+        "latest_reply": "1705276900.000300",
+        "reply_users": [
+            "UFAKE00002",
+            "UFAKE00003"
+        ],
+        "replies": [
+            {
+                "user": "UFAKE00002",
+                "ts": "1705276850.000200"
+            },
+            {
+                "user": "UFAKE00003",
+                "ts": "1705276900.000300"
+            }
+        ],
+        "is_locked": false,
+        "subscribed": false,
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk001",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Good morning everyone! Don't forget the all-hands meeting at 2pm."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "wave",
+                "users": ["UFAKE00002", "UFAKE00003", "UFAKE00004"],
+                "count": 3
+            }
+        ]
+    },
+    {
+        "user": "UFAKE00002",
+        "type": "message",
+        "ts": "1705276850.000200",
+        "client_msg_id": "aaaaaaaa-0001-0001-0002-aaaaaaaaaaaa",
+        "text": "Thanks for the reminder <@UFAKE00001>!",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "bcd234efg567",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000002_72.png",
+            "first_name": "Bob",
+            "real_name": "Bob Imaginary",
+            "display_name": "bob",
+            "team": "TFAKE00001",
+            "name": "bob.imaginary",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705276800.000100",
+        "parent_user_id": "UFAKE00001",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk002",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Thanks for the reminder "
+                            },
+                            {
+                                "type": "user",
+                                "user_id": "UFAKE00001"
+                            },
+                            {
+                                "type": "text",
+                                "text": "!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "UFAKE00003",
+        "type": "message",
+        "ts": "1705276900.000300",
+        "client_msg_id": "aaaaaaaa-0001-0001-0003-aaaaaaaaaaaa",
+        "text": "Will it be recorded for those of us in a different timezone?",
+        "team": "TFAKE00001",
+        "user_team": "TFAKE00001",
+        "source_team": "TFAKE00001",
+        "user_profile": {
+            "avatar_hash": "cde345fgh678",
+            "image_72": "https://avatars.slack-edge.com/2024-01-01/fake000003_72.png",
+            "first_name": "Carol",
+            "real_name": "Carol Invented",
+            "display_name": "carol",
+            "team": "TFAKE00001",
+            "name": "carol.invented",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1705276800.000100",
+        "parent_user_id": "UFAKE00001",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "blk003",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Will it be recorded for those of us in a different timezone?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

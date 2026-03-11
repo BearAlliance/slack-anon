@@ -1,0 +1,35 @@
+[
+    {
+        "user_id": "UFAKE00002",
+        "user_name": "bob.imaginary",
+        "date": 1700001000,
+        "change_type": "added",
+        "app_type": "Google Drive",
+        "app_id": "AFAKE00001"
+    },
+    {
+        "user_id": "UFAKE00002",
+        "user_name": "bob.imaginary",
+        "date": 1700001001,
+        "change_type": "added",
+        "app_type": "Google Drive",
+        "app_id": "AFAKE00001",
+        "scope": "identify,files:read"
+    },
+    {
+        "user_id": "UFAKE00001",
+        "user_name": "alice.fictitious",
+        "date": 1700001100,
+        "change_type": "expanded",
+        "app_type": "Jira",
+        "app_id": "AFAKE00002"
+    },
+    {
+        "user_id": 0,
+        "user_name": "slack",
+        "date": 1700001200,
+        "change_type": "added",
+        "app_type": "Slackbot",
+        "app_id": "AFAKE00003"
+    }
+]

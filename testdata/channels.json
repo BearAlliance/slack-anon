@@ -1,0 +1,75 @@
+[
+    {
+        "id": "CFAKE00001",
+        "name": "general",
+        "created": 1700000000,
+        "creator": "UFAKE00001",
+        "is_archived": false,
+        "is_general": true,
+        "members": [
+            "UFAKE00001",
+            "UFAKE00002",
+            "UFAKE00003",
+            "UFAKE00004",
+            "UFAKE00005"
+        ],
+        "topic": {
+            "value": "Company-wide announcements",
+            "creator": "UFAKE00001",
+            "last_set": 1700000100
+        },
+        "purpose": {
+            "value": "General discussion",
+            "creator": "UFAKE00001",
+            "last_set": 1700000000
+        }
+    },
+    {
+        "id": "CFAKE00002",
+        "name": "random",
+        "created": 1700000200,
+        "creator": "UFAKE00002",
+        "is_archived": false,
+        "is_general": false,
+        "members": [
+            "UFAKE00001",
+            "UFAKE00002",
+            "UFAKE00003",
+            "UFAKE00004",
+            "UFAKE00005"
+        ],
+        "topic": {
+            "value": "",
+            "creator": "",
+            "last_set": 0
+        },
+        "purpose": {
+            "value": "Non-work chatter",
+            "creator": "UFAKE00002",
+            "last_set": 1700000200
+        }
+    },
+    {
+        "id": "CFAKE00003",
+        "name": "rust",
+        "created": 1700000300,
+        "creator": "UFAKE00003",
+        "is_archived": false,
+        "is_general": false,
+        "members": [
+            "UFAKE00001",
+            "UFAKE00003",
+            "UFAKE00004"
+        ],
+        "topic": {
+            "value": "",
+            "creator": "",
+            "last_set": 0
+        },
+        "purpose": {
+            "value": "Rust programming discussion",
+            "creator": "UFAKE00003",
+            "last_set": 1700000300
+        }
+    }
+]
