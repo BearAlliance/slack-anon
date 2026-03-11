@@ -245,6 +245,9 @@ func transformFieldInMap(m *UserMapper, key string, val any, ctx fieldContext, m
 func transformProfileWithUser(m *UserMapper, obj map[string]any, userID string) map[string]any {
 	result := make(map[string]any, len(obj))
 	for k, v := range obj {
+		if m.Minimize && isMinimizedField(k, contextUserProfile) {
+			continue
+		}
 		result[k] = transformProfileField(m, k, v, userID)
 	}
 	return result
