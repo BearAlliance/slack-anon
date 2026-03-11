@@ -14,6 +14,7 @@ import (
 func main() {
 	outDir := flag.String("o", "", "output directory (required)")
 	minimize := flag.Bool("minimize", false, "strip redundant fields (blocks, team IDs, client_msg_id, etc.) to reduce file size")
+	keepChannels := flag.String("keep-channels", "", "comma-separated list of channels to include (default: all); root-level files are always included")
 	flag.Usage = func() {
 		fmt.Fprintf(os.Stderr, "Usage: slack-anon -o <output-dir> <path> [<path>...]\n\n")
 		fmt.Fprintf(os.Stderr, "Anonymize Slack export files by replacing user PII with generic placeholders.\n\n")
@@ -24,6 +25,15 @@ func main() {
 	if *outDir == "" || flag.NArg() == 0 {
 		flag.Usage()
 		os.Exit(1)
+	}
+
+	// Build channel filter set (nil means include all)
+	var channelFilter map[string]bool
+	if *keepChannels != "" {
+		channelFilter = make(map[string]bool)
+		for _, ch := range strings.Split(*keepChannels, ",") {
+			channelFilter[strings.TrimSpace(ch)] = true
+		}
 	}
 
 	// Collect all JSON files from the input paths
@@ -45,9 +55,19 @@ func main() {
 				if err != nil {
 					return err
 				}
-				if !d.IsDir() && strings.HasSuffix(path, ".json") {
-					jsonFiles = append(jsonFiles, path)
+				if d.IsDir() || !strings.HasSuffix(path, ".json") {
+					return nil
 				}
+				if channelFilter != nil {
+					rel, _ := filepath.Rel(basePath, path)
+					// Files directly under basePath have no channel directory component
+					if parts := strings.SplitN(rel, string(filepath.Separator), 2); len(parts) == 2 {
+						if !channelFilter[parts[0]] {
+							return nil
+						}
+					}
+				}
+				jsonFiles = append(jsonFiles, path)
 				return nil
 			})
 			if err != nil {
@@ -67,6 +87,14 @@ func main() {
 	if len(jsonFiles) == 0 {
 		fmt.Fprintf(os.Stderr, "No JSON files found in the specified paths.\n")
 		os.Exit(1)
+	}
+
+	// Clear output directory if it already exists
+	if _, err := os.Stat(*outDir); err == nil {
+		if err := os.RemoveAll(*outDir); err != nil {
+			fmt.Fprintf(os.Stderr, "Error clearing output directory: %v\n", err)
+			os.Exit(1)
+		}
 	}
 
 	// Build the user mapper from users.json if it exists
