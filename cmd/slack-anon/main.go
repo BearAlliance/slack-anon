@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"io/fs"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -12,12 +13,14 @@ import (
 )
 
 func main() {
+	log.SetFlags(0)
+
 	outDir := flag.String("o", "", "output directory (required)")
 	minimize := flag.Bool("minimize", false, "strip redundant fields (blocks, team IDs, client_msg_id, etc.) to reduce file size")
 	keepChannels := flag.String("keep-channels", "", "comma-separated list of channels to include (default: all); root-level files are always included")
 	flag.Usage = func() {
-		fmt.Fprintf(os.Stderr, "Usage: slack-anon -o <output-dir> <path> [<path>...]\n\n")
-		fmt.Fprintf(os.Stderr, "Anonymize Slack export files by replacing user PII with generic placeholders.\n\n")
+		log.Print("Usage: slack-anon -o <output-dir> <path> [<path>...]\n")
+		log.Print("Anonymize Slack export files by replacing user PII with generic placeholders.\n")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
@@ -43,8 +46,7 @@ func main() {
 	for _, p := range flag.Args() {
 		info, err := os.Stat(p)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-			os.Exit(1)
+			log.Fatalf("Error: %v", err)
 		}
 
 		if info.IsDir() {
@@ -71,8 +73,7 @@ func main() {
 				return nil
 			})
 			if err != nil {
-				fmt.Fprintf(os.Stderr, "Error walking %s: %v\n", p, err)
-				os.Exit(1)
+				log.Fatalf("Error walking %s: %v", p, err)
 			}
 		} else {
 			if basePath == "" {
@@ -85,15 +86,13 @@ func main() {
 	}
 
 	if len(jsonFiles) == 0 {
-		fmt.Fprintf(os.Stderr, "No JSON files found in the specified paths.\n")
-		os.Exit(1)
+		log.Fatal("No JSON files found in the specified paths.")
 	}
 
 	// Clear output directory if it already exists
 	if _, err := os.Stat(*outDir); err == nil {
 		if err := os.RemoveAll(*outDir); err != nil {
-			fmt.Fprintf(os.Stderr, "Error clearing output directory: %v\n", err)
-			os.Exit(1)
+			log.Fatalf("Error clearing output directory: %v", err)
 		}
 	}
 
@@ -104,7 +103,7 @@ func main() {
 		if filepath.Base(f) == "users.json" {
 			fmt.Printf("Loading users from %s\n", f)
 			if err := mapper.LoadUsersFile(f); err != nil {
-				fmt.Fprintf(os.Stderr, "Warning: could not load users file: %v\n", err)
+				log.Printf("Warning: could not load users file: %v", err)
 			}
 			break
 		}
@@ -120,8 +119,7 @@ func main() {
 
 		// Ensure output directory exists
 		if err := os.MkdirAll(filepath.Dir(outPath), 0755); err != nil {
-			fmt.Fprintf(os.Stderr, "Error creating output dir: %v\n", err)
-			os.Exit(1)
+			log.Fatalf("Error creating output dir: %v", err)
 		}
 
 		fmt.Printf("Anonymizing %s -> %s\n", f, outPath)
@@ -134,8 +132,7 @@ func main() {
 		}
 
 		if transformErr != nil {
-			fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", f, transformErr)
-			os.Exit(1)
+			log.Fatalf("Error processing %s: %v", f, transformErr)
 		}
 	}
 
