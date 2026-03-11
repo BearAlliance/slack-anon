@@ -8,9 +8,10 @@ import (
 
 // UserMapper maintains a consistent mapping from real Slack user IDs to anonymous IDs and names.
 type UserMapper struct {
-	idMap   map[string]string // real user ID -> anonymous user ID
-	nameMap map[string]string // real user ID -> anonymous display name
-	counter int
+	idMap    map[string]string // real user ID -> anonymous user ID
+	nameMap  map[string]string // real user ID -> anonymous display name
+	counter  int
+	Minimize bool // when true, drop fields that are redundant or non-essential for readability
 }
 
 func NewUserMapper() *UserMapper {

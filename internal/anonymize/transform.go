@@ -86,9 +86,35 @@ func transformMap(m *UserMapper, obj map[string]any, ctx fieldContext) map[strin
 
 	result := make(map[string]any, len(obj))
 	for k, v := range obj {
+		if m.Minimize && isMinimizedField(k, detectedCtx) {
+			continue
+		}
 		result[k] = transformFieldInMap(m, k, v, detectedCtx, msgUserID, userObjID)
 	}
 	return result
+}
+
+// isMinimizedField reports whether a field should be dropped when --minimize is set.
+func isMinimizedField(key string, ctx fieldContext) bool {
+	switch ctx {
+	case contextUserProfile:
+		switch key {
+		case "avatar_hash", "is_restricted", "is_ultra_restricted", "team":
+			return true
+		}
+		// drop image_* URL fields
+		if isImageKey(key) {
+			return true
+		}
+	default:
+		switch key {
+		case "client_msg_id", "team", "user_team", "source_team",
+			"blocks", "reply_users", "reply_users_count", "latest_reply",
+			"is_locked", "subscribed":
+			return true
+		}
+	}
+	return false
 }
 
 func detectContext(obj map[string]any, parentCtx fieldContext) fieldContext {
@@ -341,6 +367,9 @@ func transformReactions(m *UserMapper, reactions []any) []any {
 			newObj := make(map[string]any, len(obj))
 			for k, v := range obj {
 				if k == "users" {
+					if m.Minimize {
+						continue
+					}
 					if arr, ok := v.([]any); ok {
 						newObj[k] = transformUserIDArray(m, arr)
 					} else {
